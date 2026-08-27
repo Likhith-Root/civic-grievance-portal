@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NagarSeva Operations Dashboard — Real-time civic complaint monitoring, analytics, and resolution tracking for city administrators.">
+  <title>Operations Dashboard — NagarSeva</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── Animated Background ──────────────────────── -->
+  <div class="page-bg"></div>
+  <div class="page-bg-orb"></div>
+
+  <!-- ── Navbar ───────────────────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-icon">🏛️</span> NagarSeva
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Citizen Portal</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+    </div>
+  </nav>
+
+  <!-- ── Dashboard Header ─────────────────────────── -->
+  <div class="container">
+    <div class="dashboard-header">
+      <h1>Operations Dashboard</h1>
+      <p>Real-time civic complaint monitoring and analytics</p>
+    </div>
+  </div>
+
+  <!-- ── Stats Row ────────────────────────────────── -->
+  <div class="container">
+    <div class="grid-4 reveal">
+
+      <!-- Stat: Total Complaints -->
+      <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <div class="stat-value" style="color: var(--primary-light);" data-target="156">0</div>
+        <div class="stat-label">Total Complaints</div>
+        <div class="stat-change up">+12 today ▲</div>
+      </div>
+
+      <!-- Stat: Pending -->
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-value" style="color: var(--warning);" data-target="23">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+
+      <!-- Stat: In Progress -->
+      <div class="stat-card">
+        <div class="stat-icon">🔄</div>
+        <div class="stat-value" style="color: var(--info);" data-target="45">0</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+
+      <!-- Stat: Resolved -->
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" style="color: var(--success);" data-target="88">0</div>
+        <div class="stat-label">Resolved</div>
+        <div class="stat-change up">94% resolution rate</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Main Content ─────────────────────────────── -->
+  <div class="container" style="margin-top: var(--space-xl); padding-bottom: var(--space-3xl);">
+    <div class="dashboard-grid">
+
+      <!-- ── Main Column ───────────────────────────── -->
+      <div class="dashboard-main">
+
+        <!-- Feed Header -->
+        <div class="feed-header reveal">
+          <h2 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700;">Recent Complaints</h2>
+          <span class="feed-count" id="feed-count">Loading…</span>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar reveal">
+          <!-- Type Chips -->
+          <div class="filter-chips" style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button class="filter-chip active" data-type="all">All</button>
+            <button class="filter-chip" data-type="electricity">⚡ Electricity</button>
+            <button class="filter-chip" data-type="water">💧 Water</button>
+            <button class="filter-chip" data-type="roads">🛣️ Roads</button>
+            <button class="filter-chip" data-type="sanitation">🗑️ Sanitation</button>
+            <button class="filter-chip" data-type="other">📋 Other</button>
+          </div>
+
+          <!-- Dropdowns -->
+          <select class="filter-select" id="filter-priority">
+            <option value="all">Priority: All</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+
+          <select class="filter-select" id="filter-status">
+            <option value="all">Status: All</option>
+            <option value="submitted">Submitted</option>
+            <option value="in_progress">In Progress</option>
+            <option value="pending_review">Pending Review</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+
+        <!-- Complaints Feed -->
+        <div class="feed-list" id="complaints-feed">
+          <!-- Rendered by dashboard.js -->
+        </div>
+
+      </div>
+
+      <!-- ── Sidebar ───────────────────────────────── -->
+      <div class="dashboard-sidebar">
+
+        <!-- Donut Chart -->
+        <div class="chart-container reveal">
+          <div class="chart-title">Complaints by Type</div>
+          <div class="donut-chart" id="donut-chart">
+            <div class="donut-center">
+              <span class="donut-center-num" id="donut-total">0</span>
+              <span class="donut-center-label">Total</span>
+            </div>
+          </div>
+          <div class="chart-legend" id="donut-legend"></div>
+        </div>
+
+        <!-- Bar Chart -->
+        <div class="chart-container reveal">
+          <div class="chart-title">Complaints by Priority</div>
+          <div class="bar-chart" id="bar-chart">
+            <!-- Rendered by dashboard.js -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Scripts ──────────────────────────────────── -->
+  <script src="js/config.js"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>

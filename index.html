@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NagarSeva — AI-powered civic grievance portal. Report issues, track complaints, and get instant resolution for your city.">
+  <title>NagarSeva — AI-Powered Civic Grievance Portal</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── Animated Background ──────────────────────── -->
+  <div class="page-bg"></div>
+  <div class="page-bg-orb"></div>
+
+  <!-- ── Navbar ───────────────────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-icon">🏛️</span> NagarSeva
+    </a>
+    <div class="nav-links">
+      <a href="#report">Report Issue</a>
+      <a href="#track">Track Status</a>
+      <a href="dashboard.html" class="btn-nav">Dashboard</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero Section ─────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>
+        Your voice. Your city.<br>
+        <span class="gradient-text">Instant action.</span>
+      </h1>
+      <p class="hero-subtitle">
+        AI-powered civic complaint resolution — from report to resolution in minutes, not months.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#report" class="btn-primary btn-lg" id="cta-report">🚨 Report an Issue</a>
+        <a href="#track" class="btn-outline btn-lg" id="cta-track">🔍 Track Complaint</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="1247">0</span>
+          <span class="hero-stat-label">Issues Resolved</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="98">0</span>
+          <span class="hero-stat-label">Satisfaction %</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="5">0</span>
+          <span class="hero-stat-label">Departments</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Report Section ───────────────────────────── -->
+  <section class="section" id="report">
+    <div class="container">
+      <h2 class="section-title reveal">Report a Civic Issue</h2>
+
+      <div class="card-glass form-card reveal">
+        <!-- Tabs -->
+        <div class="form-tabs" id="form-tabs">
+          <button class="tab active" data-tab="text" id="tab-text">✍️ Text</button>
+          <button class="tab" data-tab="voice" id="tab-voice">🎙️ Voice</button>
+        </div>
+
+        <!-- ── Text Tab ─────────────────────────── -->
+        <div class="tab-content active" id="tab-content-text">
+          <form id="complaint-form" autocomplete="off">
+            <div class="input-group">
+              <textarea
+                class="textarea-modern"
+                id="complaint-text"
+                placeholder=" "
+                maxlength="1000"
+                rows="5"
+              ></textarea>
+              <label for="complaint-text">Describe the issue in detail...</label>
+              <span class="char-count" id="char-counter">0 / 1000</span>
+            </div>
+
+            <div class="input-group">
+              <input
+                type="tel"
+                class="input-modern"
+                id="complaint-phone"
+                placeholder=" "
+              >
+              <label for="complaint-phone">Phone number</label>
+            </div>
+
+            <div class="input-group">
+              <div style="display: flex; gap: var(--space-sm); align-items: stretch;">
+                <div style="flex: 1; position: relative;">
+                  <input
+                    type="text"
+                    class="input-modern"
+                    id="complaint-location"
+                    placeholder=" "
+                  >
+                  <label for="complaint-location">Location / Area</label>
+                </div>
+                <button
+                  type="button"
+                  class="btn-icon location-btn"
+                  id="detect-location"
+                  title="Auto-detect GPS location"
+                  style="height: auto; min-width: 44px;"
+                >📍</button>
+              </div>
+              <div class="location-status" id="location-status"></div>
+            </div>
+
+            <!-- Photo Upload -->
+            <div class="input-group">
+              <div class="file-upload" id="file-upload-zone">
+                <div class="upload-icon">📸</div>
+                <p>Drop a photo here or <span class="upload-link">browse</span></p>
+                <p class="upload-hint">JPG, PNG up to 5 MB</p>
+              </div>
+              <input type="file" id="photo-input" accept="image/*" class="hidden">
+              <div class="image-preview" id="image-preview">
+                <img id="preview-img" src="" alt="Preview">
+                <button type="button" class="btn-icon remove-img" id="remove-photo" title="Remove photo">✕</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-lg btn-full" id="submit-btn">
+              <span class="btn-text">Submit Complaint</span>
+              <span class="btn-loader" style="display:none;"></span>
+            </button>
+
+            <!-- Result shown after submit -->
+            <div id="submit-result"></div>
+          </form>
+        </div>
+
+        <!-- ── Voice Tab ────────────────────────── -->
+        <div class="tab-content" id="tab-content-voice">
+          <div class="voice-recorder">
+            <button type="button" class="recording-btn" id="record-btn">
+              <span class="mic-icon">🎙️</span>
+              <span class="recording-ring"></span>
+            </button>
+            <p class="recording-status" id="voice-status">Tap to start recording</p>
+            <div class="waveform" id="waveform"></div>
+            <p class="recording-timer" id="voice-timer">00:00</p>
+          </div>
+
+          <!-- Phone & Location for voice tab too -->
+          <div class="input-group">
+            <input
+              type="tel"
+              class="input-modern"
+              id="voice-phone"
+              placeholder=" "
+            >
+            <label for="voice-phone">Phone number</label>
+          </div>
+
+          <div class="input-group">
+            <div style="display: flex; gap: var(--space-sm); align-items: stretch;">
+              <div style="flex: 1; position: relative;">
+                <input
+                  type="text"
+                  class="input-modern"
+                  id="voice-location"
+                  placeholder=" "
+                >
+                <label for="voice-location">Location / Area</label>
+              </div>
+              <button
+                type="button"
+                class="btn-icon location-btn"
+                id="detect-location-voice"
+                title="Auto-detect GPS location"
+                style="height: auto; min-width: 44px;"
+              >📍</button>
+            </div>
+            <div class="location-status" id="location-status-voice"></div>
+          </div>
+
+          <!-- Result shown after voice submit -->
+          <div id="voice-result"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Track Section ────────────────────────────── -->
+  <section class="section" id="track">
+    <div class="container">
+      <h2 class="section-title reveal">Track Your Complaint</h2>
+
+      <div class="card-glass track-card reveal">
+        <div class="search-bar">
+          <input
+            type="text"
+            class="input-modern"
+            id="track-input"
+            placeholder="Enter complaint ID, e.g. NGR-20260701-A1B2"
+          >
+          <button class="btn-primary" id="track-btn">
+            <span class="btn-text">Track</span>
+            <span class="btn-loader" style="display:none;"></span>
+          </button>
+        </div>
+
+        <div class="track-result" id="track-result">
+          <!-- Rendered by citizen.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Toast Container ──────────────────────────── -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ── Footer ───────────────────────────────────── -->
+  <footer class="footer">
+    Built with AI for TakeOver'26 Hackathon
+  </footer>
+
+  <!-- ── Scripts ──────────────────────────────────── -->
+  <script src="js/config.js"></script>
+  <script src="js/citizen.js"></script>
+
+</body>
+</html>
